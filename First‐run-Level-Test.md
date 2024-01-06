@@ -1,6 +1,6 @@
 ![image](https://github.com/bodangren/reading-advantage/assets/17874742/9b713e3a-0595-45af-9853-72593d4fadf5)
 
-Certainly, below is a detailed description of the First-Run Level Test for the platform's wiki page, complete with bilingual English/Thai instructions suitable for developers:
+Below is a detailed description of the First-Run Level Test for the platform's wiki page, complete with bilingual English/Thai instructions suitable for developers:
 
 ---
 
