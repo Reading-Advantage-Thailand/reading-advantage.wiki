@@ -34,9 +34,7 @@
 
 18. **Flash Nonfiction**: Kai Momento - "Brevity with Depth". Momento specializes in the art of concise storytelling, capturing the essence of experiences and insights in a few powerful words, offering readers moments of reflection and revelation.
 
-19. **Humor**: Frankie Laugh - "Finding the Funny". With a sharp wit and a keen sense of the absurd, Laugh's writing brings humor to the forefront, offering readers
-
- laughter as both entertainment and insight.
+19. **Humor**: Frankie Laugh - "Finding the Funny". With a sharp wit and a keen sense of the absurd, Laugh's writing brings humor to the forefront, offering readers laughter as both entertainment and insight.
 
 20. **Children's Nonfiction**: Jamie Wonder - "Curiosity for Kids". Wonder's engaging and educational writing sparks curiosity in young minds, inviting children to explore the world through stories of science, history, and culture.
 
