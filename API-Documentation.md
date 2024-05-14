@@ -8,7 +8,6 @@ This document provides an overview and detailed description of the API endpoints
 5. [Student Progress API](#student-progress-api)
 6. [Flash Card API](#flash-card-api)
 7. [Users API](#users-api)
-8. [Version 1 API](#version-1-api)
 
 ## Articles API
 **Endpoint:** `/api/articles`
