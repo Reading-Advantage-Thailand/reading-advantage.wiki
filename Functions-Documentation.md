@@ -106,6 +106,8 @@ import { updateScore } from "@/utils";
   console.log(response); // { message: "success" }
 })();
 
+```
+
 ## Functions
 
 This documentation provides an overview of various utility functions used in a Next.js 13 application. These functions range from CSS class merging to date formatting, text manipulation, and user data management.
