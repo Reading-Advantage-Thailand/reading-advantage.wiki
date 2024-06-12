@@ -234,3 +234,191 @@ app.post("/api/generate", async (req, res) => {
 ```
 
 โดยการปฏิบัติตามขั้นตอนเหล่านี้ ทีมพัฒนาของคุณจะสามารถเปลี่ยนจากการใช้ OpenAI API โดยตรงไปใช้ Vercel AI SDK ได้อย่างราบรื่น ซึ่งจะช่วยให้การรวม LLM เข้ากับแอปพลิเคชันของคุณเป็นเรื่องง่ายขึ้นและสามารถสลับผู้ให้บริการได้อย่างสะดวกมากขึ้น
+
+Converting your application from direct OpenAI API calls to using the Vercel AI SDK involves several steps. Below is a detailed guide to help your developers transition smoothly.
+
+### 1. Install the Vercel AI SDK
+
+First, ensure you have the Vercel AI SDK and the necessary provider packages installed.
+
+```bash
+npm install @ai-sdk/core @ai-sdk/openai
+```
+
+### 2. Update Import Statements
+
+Replace any existing OpenAI API client import statements with the Vercel AI SDK imports.
+
+**Before:**
+
+```javascript
+const { Configuration, OpenAIApi } = require("openai");
+```
+
+**After:**
+
+```javascript
+import { generateText, generateObject } from "ai";
+import { openai } from "@ai-sdk/openai";
+```
+
+### 3. Configure the OpenAI Provider
+
+Initialize the OpenAI provider using the Vercel AI SDK.
+
+**Before:**
+
+```javascript
+const configuration = new Configuration({
+  apiKey: process.env.OPENAI_API_KEY,
+});
+const openai = new OpenAIApi(configuration);
+```
+
+**After:**
+
+```javascript
+const openaiProvider = openai({
+  apiKey: process.env.OPENAI_API_KEY,
+});
+```
+
+### 4. Replace API Calls
+
+Replace direct OpenAI API calls with Vercel AI SDK calls.
+
+**Before:**
+
+```javascript
+const response = await openai.createCompletion({
+  model: "text-davinci-003",
+  prompt: "Generate a list of vocabulary from the following passage...",
+  max_tokens: 100,
+});
+const text = response.data.choices[0].text;
+```
+
+**After:**
+
+```javascript
+const { text } = await generateText({
+  model: openaiProvider("text-davinci-003"),
+  prompt: "Generate a list of vocabulary from the following passage...",
+  maxTokens: 100,
+});
+```
+
+### 5. Handling Complex Use Cases
+
+If your application involves more complex interactions like structured data generation, replace those calls accordingly.
+
+**Before:**
+
+```javascript
+const response = await openai.createCompletion({
+  model: "text-davinci-003",
+  prompt: "Generate a structured list of vocabulary...",
+  max_tokens: 100,
+});
+const data = JSON.parse(response.data.choices[0].text);
+```
+
+**After:**
+
+```javascript
+import { z } from 'zod';
+
+const vocabularySchema = z.array(
+  z.object({
+    word: z.string(),
+    definition: z.string(),
+  })
+);
+
+const { object: vocabularyList } = await generateObject({
+  model: openaiProvider("text-davinci-003"),
+  schema: vocabularySchema,
+  prompt: "Generate a structured list of vocabulary...",
+  maxTokens: 100,
+});
+```
+
+### 6. Update Environment Variables
+
+Ensure that your environment variables are configured correctly. The Vercel AI SDK will need access to the same API keys.
+
+**.env**
+
+```plaintext
+OPENAI_API_KEY=your-openai-api-key
+```
+
+### 7. Test and Validate
+
+Thoroughly test the application to ensure the new SDK calls are working as expected. Check for any discrepancies in the responses compared to the direct OpenAI API calls.
+
+### Example Transformation
+
+Here is a more detailed example to illustrate the transition:
+
+**Before:**
+
+```javascript
+// Function to generate text with OpenAI
+async function generateText(prompt) {
+  const response = await openai.createCompletion({
+    model: "text-davinci-003",
+    prompt,
+    max_tokens: 150,
+  });
+  return response.data.choices[0].text.trim();
+}
+
+// API route handler
+app.post("/api/generate", async (req, res) => {
+  const { prompt } = req.body;
+  try {
+    const generatedText = await generateText(prompt);
+    res.json({ text: generatedText });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+```
+
+**After:**
+
+```javascript
+import { generateText } from "ai";
+import { openai } from "@ai-sdk/openai";
+
+// Initialize OpenAI provider
+const openaiProvider = openai({
+  apiKey: process.env.OPENAI_API_KEY,
+});
+
+// Function to generate text with Vercel AI SDK
+async function generateTextWithSDK(prompt) {
+  const { text } = await generateText({
+    model: openaiProvider("text-davinci-003"),
+    prompt,
+    maxTokens: 150,
+  });
+  return text.trim();
+}
+
+// API route handler
+app.post("/api/generate", async (req, res) => {
+  const { prompt } = req.body;
+  try {
+    const generatedText = await generateTextWithSDK(prompt);
+    res.json({ text: generatedText });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+```
+
+### Conclusion
+
+By following these steps, your developers can transition from direct OpenAI API calls to using the Vercel AI SDK. This change not only standardizes interactions with various AI models but also simplifies switching between different providers, offering greater flexibility and scalability for your application.
