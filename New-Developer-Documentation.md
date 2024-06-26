@@ -11,3 +11,4 @@
 * [[Deployment CI CD]]
 * [[Internationalization and localization]]
 * [[Git Workflow]]
+* [[Prisma for database]]
