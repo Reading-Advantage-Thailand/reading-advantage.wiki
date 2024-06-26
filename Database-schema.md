@@ -1,0 +1,1 @@
+Document our current datastore / firestore setup. Prepare for schema migration to Postgres. 
