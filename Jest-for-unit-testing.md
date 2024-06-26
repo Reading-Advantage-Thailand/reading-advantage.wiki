@@ -85,7 +85,7 @@ ESLint Configuration Example (ตัวอย่างการตั้งค�
 }
 ```
 
-### 6-10. Test Writing Practices (แนวทางการเขียนการทดสอบ)
+### 6. Test Writing Practices (แนวทางการเขียนการทดสอบ)
 Use clear and descriptive test names, employ the AAA pattern, leverage Testing Library methods, test component rendering and text content, and use regular expressions for text matching.
 
 ใช้ชื่อทดสอบที่ชัดเจนและอธิบายได้, ใช้รูปแบบ AAA, ใช้เมธอดของ Testing Library, ทดสอบการแสดงผลของ component และเนื้อหาข้อความ, และใช้ regular expressions สำหรับการจับคู่ข้อความ.
@@ -117,7 +117,7 @@ describe('SearchBar component', () => {
 })
 ```
 
-### 11. Test for Specific Roles (การทดสอบสำหรับบทบาท (Roles) ที่เฉพาะเจาะจง)
+### 7. Test for Specific Roles (การทดสอบสำหรับบทบาท (Roles) ที่เฉพาะเจาะจง)
 Use `screen.getByRole` to test for elements with specific roles.
 
 ใช้ `screen.getByRole` เพื่อทดสอบองค์ประกอบที่มีบทบาท (role) เฉพาะ.
@@ -130,14 +130,14 @@ it('finds an element with a specific role', () => {
 })
 ```
 
-### 12. Consult Official Documentation and API Guides (การอ้างอิงเอกสารอย่างเป็นทางการและคู่มือ API)
+### 8. Consult Official Documentation and API Guides (การอ้างอิงเอกสารอย่างเป็นทางการและคู่มือ API)
 Refer to Jest and React Testing Library documentation for guidance, API references, and best practices.
 
 อ้างอิงเอกสารและคู่มือ API ของ Jest และ React Testing Library เพื่อคำแนะนำ, อ้างอิง API และแนวปฏิบัติที่ดีที่สุด.
 
 Resources: Jest official website (https://jestjs.io) and React Testing Library (https://testing-library.com/docs/react-testing-library/intro/).
 
-### 13. Plan for Future Testing Scenarios (การวางแผนสำหรับการทดสอบฉากที่ซับซ้อนในอนาคต)
+### 9. Plan for Future Testing Scenarios (การวางแผนสำหรับการทดสอบฉากที่ซับซ้อนในอนาคต)
 Plan tests for complex scenarios such as event handlers, hooks, asynchronous operations, and complex component interactions.
 
 จัดแผนการทดสอบสำหรับฉากที่ซับซ้อน เช่น event handlers, hooks, การดำเนินการแบบ asynchronous, และการโต้ตอบของ component ที่ซับซ้อน.
@@ -151,14 +151,14 @@ it('fetches data successfully', async () => {
 })
 ```
 
-### 14. Continuous Learning and Adaptation (การเรียนรู้และปรับตัวอย่างต่อเนื่อง)
+### 10. Continuous Learning and Adaptation (การเรียนรู้และปรับตัวอย่างต่อเนื่อง)
 Stay updated with the latest improvements in testing libraries and frameworks, and adapt your testing strategies to incorporate new features and best practices.
 
 ติดตามข้อมูลปรับปรุงล่าสุดใน library และ framework ที่ใช้ในการทดสอบ และปรับแผนการทดสอบให้รวมฟีเจอร์ใหม่ๆ และแนวทางปฏิบัติที่ดีที่สุด.
 
 Approach: Follow relevant blogs, forums, and online communities related to software development.
 
-### 15. Emphasize Progress over Perfection (การเน้นความก้าวหน้ามากกว่าความสมบูรณ์แบบ)
+### 11. Emphasize Progress over Perfection (การเน้นความก้าวหน้ามากกว่าความสมบูรณ์แบบ)
 Focus on continuously improving your tests rather than aiming for immediate perfection. Regularly review and refine your test cases to increase coverage and effectiveness.
 
 มุ่งเน้นที่การทำให้การทดสอบดีขึ้นเรื่อยๆ มากกว่าที่จะทำให้มันสมบูรณ์แบบในทันที ตรวจสอบและปรับปรุงการทดสอบของคุณอย่างสม่ำเสมอเพื่อเพิ่มความครอบคลุมและประสิทธิภาพ.
