@@ -1,15 +1,15 @@
-* [[Next.js 14 and App Router]]
-* [[State Management]]
-* [[API Routes]]
-* [[Components]]
-* [[Functions]]
-* [[AI API calls]]
-* [[Authentication and Authorization]]
-* [[Shadcn for Styling and UI]]
-* [[Error handling and logging]]
-* [[Jest for unit testing]]
-* [[Deployment CI CD]]
-* [[Internationalization and localization]]
-* [[Git Workflow]]
-* [[Database schema]]
-* [[Prisma for database]]
+* [[Next.js 14 and App Router]] Todo 
+* [[State Management]] Todo 
+* [[API Routes]] update 
+* [[Components]] Todo 
+* [[Functions]] update
+* [[AI API calls]] finished
+* [[Authentication and Authorization]] Todo 
+* [[Shadcn for Styling and UI]] finished
+* [[Error handling and logging]] todo
+* [[Jest for unit testing]] finished
+* [[Deployment CI CD]] Todo 
+* [[Internationalization and localization]] Todo 
+* [[Git Workflow]] Todo 
+* [[Database schema]] Todo 
+* [[Prisma for database]] finished
