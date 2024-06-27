@@ -12,3 +12,8 @@
 * **rateArticle**: Allows the user to rate an article, updating their XP and the article record.
 * **retakeMCQuestion**: Allows the user to retake a multiple-choice quiz by deleting their previous answers.
 
+## user-controller.ts
+
+* **getUserRecords**: Retrieves the article records for a specific user, ordered by creation date, with optional pagination.
+* * getUserHeatmap: Retrieves the activity heatmap for a specific user. (We don't have a collection called heatmap. Is this deprecated?)
+
