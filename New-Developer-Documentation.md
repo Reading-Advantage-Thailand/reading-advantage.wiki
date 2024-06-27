@@ -1,7 +1,8 @@
 * [[Next.js 14 and App Router]] Todo 
 * [[State Management]] Todo 
 * [[API Routes]] update 
-* [[Components]] finished 
+* [[Components]] Todo
+* [[Controllers]] finished 
 * [[Functions]] update
 * [[AI API calls]] finished
 * [[Authentication and Authorization]] Todo 
