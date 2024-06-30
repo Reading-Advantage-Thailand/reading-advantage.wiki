@@ -9,7 +9,7 @@
 * [[Shadcn for Styling and UI]] finished
 * [[Error handling and logging]] todo
 * [[Jest for unit testing]] finished
-* [[Deployment CI CD]] Todo 
+* [[Deployment CI CD]] finished 
 * [[Internationalization and localization]] Todo 
 * [[Git Workflow]] Todo 
 * [[Database schema]] Todo 
