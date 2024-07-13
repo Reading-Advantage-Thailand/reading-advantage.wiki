@@ -1,3 +1,72 @@
+Here is the revised list of changes for deploying Next.js to containerized servers, written in both English and Thai:
+
+- **Install the sharp dependency**:
+  - Add the `sharp` dependency to your app’s production dependencies for efficient image optimization.
+  - Alternatively, configure a custom loader in Next.js for third-party image optimization services.
+  - **ติดตั้ง sharp dependency**:
+    - เพิ่ม `sharp` dependency ใน dependencies ของโปรดักชั่นของแอปสำหรับการปรับแต่งภาพที่มีประสิทธิภาพ
+    - หรือกำหนดค่า custom loader ใน Next.js สำหรับบริการปรับแต่งภาพของบุคคลที่สาม
+
+- **Configure custom cacheHandler**:
+  - Use a durable cache like Redis by configuring a `custom cacheHandler` in `next.config.js`.
+  - **กำหนดค่า custom cacheHandler**:
+    - ใช้แคชที่ทนทานเช่น Redis โดยการกำหนดค่า `custom cacheHandler` ใน `next.config.js`
+
+- **Add a CDN**:
+  - Use a CDN like AWS CloudFront, Cloudflare, or Fastly to improve static content loading speed and reduce server load.
+  - Ensure the CDN supports the `stale-while-revalidate` cache-control header if using ISR.
+  - **เพิ่ม CDN**:
+    - ใช้ CDN เช่น AWS CloudFront, Cloudflare, หรือ Fastly เพื่อปรับปรุงความเร็วในการโหลดเนื้อหาแบบสแตติกและลดภาระงานของเซิร์ฟเวอร์
+    - ตรวจสอบให้แน่ใจว่า CDN รองรับ `stale-while-revalidate` header สำหรับการควบคุมแคชหากใช้ ISR
+
+- **Fix stale-while-revalidate header**:
+  - Configure `experimental.swrDelta: 31536000` in `next.config.js` to fix SWR headers.
+  - **แก้ไข stale-while-revalidate header**:
+    - กำหนดค่า `experimental.swrDelta: 31536000` ใน `next.config.js` เพื่อแก้ไข SWR headers
+
+- **Draft or Preview mode**:
+  - Configure your CDN to forward requests to the server when the `__prerender_bypass=SECRETVALUE` cookie is set.
+  - **โหมด Draft หรือ Preview**:
+    - กำหนดค่า CDN ของคุณให้ส่งต่อคำขอไปยังเซิร์ฟเวอร์เมื่อมีการตั้งค่า `__prerender_bypass=SECRETVALUE` cookie
+
+- **Minimum 2 instances**:
+  - Ensure you have at least 2 instances running behind a load balancer for redundancy.
+  - **อย่างน้อย 2 instances**:
+    - ตรวจสอบให้แน่ใจว่าคุณมีอย่างน้อย 2 instances ทำงานอยู่เบื้องหลัง load balancer เพื่อการสำรองข้อมูล
+
+- **Configure CPU & Memory**:
+  - For production, configure 1-2 CPUs and 2-4 GB of memory per instance as a starting point.
+  - **กำหนดค่า CPU และหน่วยความจำ**:
+    - สำหรับโปรดักชั่น กำหนดค่า CPU 1-2 ตัว และหน่วยความจำ 2-4 GB ต่อ instance เป็นจุดเริ่มต้น
+
+- **Reduce deployment size**:
+  - Utilize Next.js standalone output mode to generate a standalone output folder that contains only required files.
+  - **ลดขนาดการใช้งาน**:
+    - ใช้โหมด standalone output ของ Next.js เพื่อสร้างโฟลเดอร์ output ที่มีเพียงไฟล์ที่จำเป็น
+
+- **Standalone output mode**:
+  - Standalone output mode works very well, though it took some trial and error to get it working. The docs aren't great, so it's best to find examples of actual Dockerfiles using it.
+  - Here's what we copy over:
+  ```
+  COPY --from=build /app/.next/standalone ./
+  COPY --from=build /app/public ./public
+  COPY --from=build /app/.next/static ./.next/static
+  COPY --from=build /app/prisma ./prisma
+  COPY --from=build /app/bin ./bin
+  COPY --from=build /app/dist ./dist
+  ```
+  - **โหมด Standalone output**:
+    - โหมด Standalone output ทำงานได้ดีมาก แม้ว่าจะต้องใช้การลองผิดลองถูกเพื่อให้มันทำงานได้ดี เอกสารไม่ค่อยดีนัก ดังนั้นจึงดีที่สุดที่จะหาตัวอย่าง Dockerfile ที่ใช้งานจริง
+    - นี่คือสิ่งที่เราคัดลอก:
+    ```
+    COPY --from=build /app/.next/standalone ./
+    COPY --from=build /app/public ./public
+    COPY --from=build /app/.next/static ./.next/static
+    COPY --from=build /app/prisma ./prisma
+    COPY --from=build /app/bin ./bin
+    COPY --from=build /app/dist ./dist
+    ```
+
 # CI/CD Process for Next.js 14 Project on Google Cloud Platform
 # กระบวนการ CI/CD สำหรับโปรเจค Next.js 14 บน Google Cloud Platform
 
