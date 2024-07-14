@@ -118,7 +118,7 @@ const text = response.data.choices[0].text;
 
 ```javascript
 const { text } = await generateText({
-  model: openaiProvider("text-davinci-003"),
+  model: openai("text-davinci-003"),
   prompt: "Generate a list of vocabulary from the following passage...",
   maxTokens: 100,
 });
@@ -152,7 +152,7 @@ const vocabularySchema = z.array(
 );
 
 const { object: vocabularyList } = await generateObject({
-  model: openaiProvider("text-davinci-003"),
+  model: openai("text-davinci-003"),
   schema: vocabularySchema,
   prompt: "Generate a structured list of vocabulary...",
   maxTokens: 100,
@@ -214,7 +214,7 @@ const openaiProvider = openai({
 // Function to generate text with Vercel AI SDK
 async function generateTextWithSDK(prompt) {
   const { text } = await generateText({
-    model: openaiProvider("text-davinci-003"),
+    model: openai("text-davinci-003"),
     prompt,
     maxTokens: 150,
   });
@@ -302,7 +302,7 @@ const text = response.data.choices[0].text;
 
 ```javascript
 const { text } = await generateText({
-  model: openaiProvider("text-davinci-003"),
+  model: openai("text-davinci-003"),
   prompt: "Generate a list of vocabulary from the following passage...",
   maxTokens: 100,
 });
@@ -336,7 +336,7 @@ const vocabularySchema = z.array(
 );
 
 const { object: vocabularyList } = await generateObject({
-  model: openaiProvider("text-davinci-003"),
+  model: openai("text-davinci-003"),
   schema: vocabularySchema,
   prompt: "Generate a structured list of vocabulary...",
   maxTokens: 100,
@@ -400,7 +400,7 @@ const openaiProvider = openai({
 // Function to generate text with Vercel AI SDK
 async function generateTextWithSDK(prompt) {
   const { text } = await generateText({
-    model: openaiProvider("text-davinci-003"),
+    model: openai("text-davinci-003"),
     prompt,
     maxTokens: 150,
   });
