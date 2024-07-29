@@ -1,4 +1,3 @@
-# Server Structure - โครงสร้างหลังบ้าน
 #### (English)
 ### Overview
 This project follows the MVC (Model View Controller) architecture to separate complex code into manageable sections. The server directory is organized as follows:
