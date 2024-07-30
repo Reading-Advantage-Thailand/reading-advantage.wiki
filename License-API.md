@@ -17,7 +17,7 @@ The License model represents a license key in the system. It contains the follow
 - `total_licenses (number)`: The total number of licenses available.
 - `used_licenses (number)`: The number of licenses that have been used.
 - `subscription_level (LicenseSubScriptionLevel)`: The subscription level associated - with the license (e.g., "basic", "premium").
-expiration_date (string): The date when the license expires, formatted as a string (e.g., "2024-12-31").
+- `expiration_date (string)`: The date when the license expires, formatted as a string (e.g., "2024-12-31").
 - `user_id (string)`: The ID of the user who created the license.
 - `created_at (string)`: The date and time when the license was created, formatted as a string (e.g., "2024-07-30T12:34:56Z").
 - `updated_at (string)`: The date and time when the license was last updated, formatted as a string (e.g., "2024-07-30T12:34:56Z").
