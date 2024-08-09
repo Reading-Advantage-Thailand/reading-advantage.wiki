@@ -1,38 +1,33 @@
-### บทนำเกี่ยวกับ Vercel AI SDK
+# Introduction to Vercel AI SDK / บทนำเกี่ยวกับ Vercel AI SDK
 
-Vercel AI SDK เป็นเครื่องมือที่ทรงพลังที่ช่วยให้นักพัฒนาสามารถรวมโมเดลภาษาขนาดใหญ่ (LLMs) เข้าไปในแอปพลิเคชันของตนได้อย่างง่ายดาย SDK นี้ช่วยให้คุณสามารถมุ่งเน้นไปที่การสร้างฟีเจอร์ AI ที่มีคุณภาพสูง โดยไม่ต้องเสียเวลากับรายละเอียดทางเทคนิคที่ซับซ้อน
+## English
 
-#### ฟังก์ชันหลักของ AI SDK
+The Vercel AI SDK is a powerful tool that allows developers to easily integrate Large Language Models (LLMs) into their applications. With the recent updates, it now supports OpenAI's Structured Outputs feature, providing even more reliability and type safety in AI-generated responses.
 
-1. **generateText**: สร้างข้อความและเรียกใช้งานเครื่องมือ เหมาะสำหรับงานที่ไม่ต้องมีการโต้ตอบ เช่น การเขียนอีเมล หรือการสรุปหน้าเว็บ
-2. **streamText**: สตรีมข้อความและเรียกใช้งานเครื่องมือ เหมาะสำหรับกรณีการใช้งานแบบโต้ตอบ เช่น แชทบอท และการสตรีมเนื้อหาแบบเรียลไทม์
-3. **generateObject**: สร้างข้อมูลที่มีโครงสร้างตามสคีมาของ Zod เหมาะสำหรับการสกัดข้อมูล การสร้างข้อมูลสังเคราะห์ หรือการจำแนกข้อมูล
-4. **streamObject**: สตรีมข้อมูลที่มีโครงสร้าง เหมาะสำหรับการสร้าง UI แบบไดนามิกในแบบเรียลไทม์ร่วมกับ React Server Components
+### Key Features:
 
-#### ตัวอย่างการใช้งาน
+1. **GenerateObject and StreamObject**: These functions, used with Zod schemas and Structured Outputs, ensure type-safe and schema-adherent responses from AI models.
 
-**การสร้างข้อความด้วย OpenAI**
+2. **Structured Outputs**: This feature guarantees that the model's output adheres to your specified JSON schema, eliminating issues like missing required keys or invalid enum values.
 
-```javascript
-import { generateText } from "ai";
-import { openai } from "@ai-sdk/openai";
+3. **Type Safety**: No need for additional validation or retries due to incorrectly formatted responses.
 
-const { text } = await generateText({
-  model: openai("gpt-4-turbo"),
-  prompt: "ความรักคืออะไร?"
-});
+4. **Explicit Refusals**: Safety-based model refusals are now programmatically detectable.
 
-console.log(text);
-```
+5. **Simplified Prompting**: Achieve consistent formatting without the need for strongly worded prompts.
 
-**การสร้างข้อมูลที่มีโครงสร้าง**
+### Best Practices:
+
+- By default, use `GenerateObject` or `StreamObject` with Zod schemas and set `structuredOutputs: true` for all AI API calls.
+- Only use unstructured data for specific cases like chatbots where free-form text is necessary.
+
+### Example Usage:
 
 ```javascript
-import { generateObject } from 'ai';
-import { z } from 'zod';
-
 const { object } = await generateObject({
-  model: yourModel,
+  model: openai('gpt-4o-2024-08-06', {
+    structuredOutputs: true,
+  }),
   schema: z.object({
     recipe: z.object({
       name: z.string(),
@@ -45,380 +40,276 @@ const { object } = await generateObject({
       steps: z.array(z.string()),
     }),
   }),
-  prompt: 'สร้างสูตรลาซานญ่า',
-});
-
-console.log(object);
-```
-
-### การย้ายจาก OpenAI API ไปยัง Vercel AI SDK
-
-#### 1. ติดตั้ง Vercel AI SDK
-
-ติดตั้ง Vercel AI SDK และแพ็กเกจผู้ให้บริการที่จำเป็น
-
-```bash
-npm install @ai-sdk/core @ai-sdk/openai
-```
-
-#### 2. อัพเดตคำสั่ง Import
-
-แทนที่คำสั่งนำเข้า OpenAI API ที่มีอยู่ด้วยการนำเข้า Vercel AI SDK
-
-**ก่อนหน้า:**
-
-```javascript
-const { Configuration, OpenAIApi } = require("openai");
-```
-
-**หลังจาก:**
-
-```javascript
-import { generateText, generateObject } from "ai";
-import { openai } from "@ai-sdk/openai";
-```
-
-#### 3. กำหนดค่า OpenAI Provider
-
-เริ่มต้นผู้ให้บริการ OpenAI โดยใช้ Vercel AI SDK
-
-**ก่อนหน้า:**
-
-```javascript
-const configuration = new Configuration({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-const openai = new OpenAIApi(configuration);
-```
-
-**หลังจาก:**
-
-```javascript
-const openaiProvider = openai({
-  apiKey: process.env.OPENAI_API_KEY,
+  prompt: 'Generate a lasagna recipe.',
 });
 ```
 
-#### 4. แทนที่การเรียก API
+This approach ensures that your AI-generated content is reliable, type-safe, and adheres to your specified structure, making it easier to build robust AI-powered applications.
 
-แทนที่การเรียก OpenAI API โดยตรงด้วยการเรียก Vercel AI SDK
+## ภาษาไทย
 
-**ก่อนหน้า:**
+Vercel AI SDK เป็นเครื่องมือที่ทรงพลังที่ช่วยให้นักพัฒนาสามารถผสานรวมโมเดลภาษาขนาดใหญ่ (LLMs) เข้ากับแอปพลิเคชันของตนได้อย่างง่ายดาย ด้วยการอัปเดตล่าสุด ตอนนี้รองรับฟีเจอร์ Structured Outputs ของ OpenAI ซึ่งช่วยเพิ่มความน่าเชื่อถือและความปลอดภัยของประเภทข้อมูลในการตอบสนองที่สร้างโดย AI
+
+### คุณสมบัติหลัก:
+
+1. **GenerateObject และ StreamObject**: ฟังก์ชันเหล่านี้ใช้ร่วมกับ Zod schemas และ Structured Outputs เพื่อรับประกันการตอบสนองที่ปลอดภัยด้านประเภทข้อมูลและสอดคล้องกับสคีมาที่กำหนดจากโมเดล AI
+
+2. **Structured Outputs**: ฟีเจอร์นี้รับประกันว่าผลลัพธ์ของโมเดลจะเป็นไปตามสคีมา JSON ที่คุณกำหนด ช่วยขจัดปัญหาเช่น คีย์ที่จำเป็นหายไปหรือค่า enum ที่ไม่ถูกต้อง
+
+3. **ความปลอดภัยของประเภทข้อมูล**: ไม่จำเป็นต้องตรวจสอบความถูกต้องเพิ่มเติมหรือลองใหม่เนื่องจากการตอบสนองที่มีรูปแบบไม่ถูกต้อง
+
+4. **การปฏิเสธที่ชัดเจน**: การปฏิเสธของโมเดลตามหลักความปลอดภัยสามารถตรวจจับได้ด้วยโปรแกรม
+
+5. **การกำหนดคำสั่งที่ง่ายขึ้น**: ได้รูปแบบที่สอดคล้องกันโดยไม่จำเป็นต้องใช้คำสั่งที่เข้มงวด
+
+### แนวทางปฏิบัติที่ดีที่สุด:
+
+- โดยค่าเริ่มต้น ใช้ `GenerateObject` หรือ `StreamObject` กับ Zod schemas และตั้งค่า `structuredOutputs: true` สำหรับการเรียก AI API ทั้งหมด
+- ใช้ข้อมูลที่ไม่มีโครงสร้างเฉพาะในกรณีพิเศษ เช่น แชทบอทที่ต้องการข้อความแบบอิสระ
+
+### ตัวอย่างการใช้งาน:
 
 ```javascript
-const response = await openai.createCompletion({
-  model: "text-davinci-003",
-  prompt: "Generate a list of vocabulary from the following passage...",
-  max_tokens: 100,
+const { object } = await generateObject({
+  model: openai('gpt-4o-2024-08-06', {
+    structuredOutputs: true,
+  }),
+  schema: z.object({
+    recipe: z.object({
+      name: z.string(),
+      ingredients: z.array(
+        z.object({
+          name: z.string(),
+          amount: z.string(),
+        }),
+      ),
+      steps: z.array(z.string()),
+    }),
+  }),
+  prompt: 'สร้างสูตรอาหารลาซานญ่า',
 });
-const text = response.data.choices[0].text;
 ```
 
-**หลังจาก:**
+วิธีการนี้ช่วยให้มั่นใจได้ว่าเนื้อหาที่สร้างโดย AI ของคุณมีความน่าเชื่อถือ ปลอดภัยด้านประเภทข้อมูล และเป็นไปตามโครงสร้างที่คุณกำหนด ทำให้การสร้างแอปพลิเคชันที่ขับเคลื่อนด้วย AI ที่แข็งแกร่งเป็นเรื่องง่ายขึ้น
 
+# Vercel AI SDK: Additional Options and Features / Vercel AI SDK: ตัวเลือกและคุณสมบัติเพิ่มเติม
+
+## English
+
+In addition to `generateObject` and `streamObject`, the Vercel AI SDK offers several other powerful functions and features. Here's an overview of these additional options:
+
+### 1. generateText
+
+The `generateText` function is used for generating text content and invoking tools. It's suitable for non-interactive tasks such as writing emails or summarizing web pages.
+
+Example usage:
 ```javascript
 const { text } = await generateText({
-  model: openai("text-davinci-003"),
-  prompt: "Generate a list of vocabulary from the following passage...",
-  maxTokens: 100,
+  model: openai("gpt-4"),
+  prompt: "Summarize the main points of climate change.",
 });
 ```
 
-#### 5. การจัดการกรณีใช้งานที่ซับซ้อน
+### 2. streamText
 
-หากแอปพลิเคชันของคุณมีการโต้ตอบที่ซับซ้อน เช่น การสร้างข้อมูลที่มีโครงสร้าง ให้แทนที่การเรียกใช้งานตามด้านล่าง
+`streamText` is used for streaming text content and invoking tools. It's ideal for interactive use cases such as chatbots and real-time content streaming.
 
-**ก่อนหน้า:**
-
+Example usage:
 ```javascript
-const response = await openai.createCompletion({
-  model: "text-davinci-003",
-  prompt: "Generate a structured list of vocabulary...",
-  max_tokens: 100,
+const stream = await streamText({
+  model: openai("gpt-4"),
+  prompt: "Tell me a story about a brave knight.",
 });
-const data = JSON.parse(response.data.choices[0].text);
-```
 
-**หลังจาก:**
-
-```javascript
-import { z } from 'zod';
-
-const vocabularySchema = z.array(
-  z.object({
-    word: z.string(),
-    definition: z.string(),
-  })
-);
-
-const { object: vocabularyList } = await generateObject({
-  model: openai("text-davinci-003"),
-  schema: vocabularySchema,
-  prompt: "Generate a structured list of vocabulary...",
-  maxTokens: 100,
-});
-```
-
-#### 6. อัพเดต Environment Variables
-
-ตรวจสอบให้แน่ใจว่า environment variables ของคุณถูกตั้งค่าอย่างถูกต้อง Vercel AI SDK จะต้องการเข้าถึง API keys เดียวกัน
-
-**.env**
-
-```plaintext
-OPENAI_API_KEY=your-openai-api-key
-```
-
-#### 7. ทดสอบและตรวจสอบ
-
-ทดสอบแอปพลิเคชันอย่างละเอียดเพื่อให้แน่ใจว่าการเรียก SDK ใหม่ทำงานได้ตามคาด ตรวจสอบความแตกต่างในผลลัพธ์เมื่อเทียบกับการเรียก OpenAI API โดยตรง
-
-### ตัวอย่างการแปลง
-
-**ก่อนหน้า:**
-
-```javascript
-// Function to generate text with OpenAI
-async function generateText(prompt) {
-  const response = await openai.createCompletion({
-    model: "text-davinci-003",
-    prompt,
-    max_tokens: 150,
-  });
-  return response.data.choices[0].text.trim();
+for await (const chunk of stream) {
+  console.log(chunk);
 }
+```
 
-// API route handler
-app.post("/api/generate", async (req, res) => {
-  const { prompt } = req.body;
-  try {
-    const generatedText = await generateText(prompt);
-    res.json({ text: generatedText });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
+### 3. Function Calling
+
+Vercel AI SDK supports function calling, which allows the model to interact with external tools or APIs.
+
+Example usage:
+```javascript
+const { text, functionCalls } = await generateText({
+  model: openai("gpt-4"),
+  prompt: "What's the weather like in New York?",
+  functions: [
+    {
+      name: "get_weather",
+      description: "Get the current weather in a given location",
+      parameters: {
+        type: "object",
+        properties: {
+          location: {
+            type: "string",
+            description: "The city and state, e.g. San Francisco, CA",
+          },
+        },
+        required: ["location"],
+      },
+    },
+  ],
 });
 ```
 
-**หลังจาก:**
+### 4. Model Providers
+
+The SDK supports multiple AI model providers, including OpenAI, Anthropic, and Cohere. You can easily switch between providers:
 
 ```javascript
-import { generateText } from "ai";
 import { openai } from "@ai-sdk/openai";
+import { anthropic } from "@ai-sdk/anthropic";
+import { cohere } from "@ai-sdk/cohere";
 
-// Initialize OpenAI provider
-const openaiProvider = openai({
-  apiKey: process.env.OPENAI_API_KEY,
+// Using OpenAI
+const openaiResult = await generateText({
+  model: openai("gpt-4"),
+  prompt: "Hello, world!",
 });
 
-// Function to generate text with Vercel AI SDK
-async function generateTextWithSDK(prompt) {
-  const { text } = await generateText({
-    model: openai("text-davinci-003"),
-    prompt,
-    maxTokens: 150,
+// Using Anthropic
+const anthropicResult = await generateText({
+  model: anthropic("claude-2"),
+  prompt: "Hello, world!",
+});
+
+// Using Cohere
+const cohereResult = await generateText({
+  model: cohere("command"),
+  prompt: "Hello, world!",
+});
+```
+
+### 5. Error Handling
+
+The SDK provides robust error handling capabilities. You can catch and handle various types of errors that may occur during API calls.
+
+Example:
+```javascript
+try {
+  const result = await generateText({
+    model: openai("gpt-4"),
+    prompt: "Generate a complex response",
   });
-  return text.trim();
-}
-
-// API route handler
-app.post("/api/generate", async (req, res) => {
-  const { prompt } = req.body;
-  try {
-    const generatedText = await generateTextWithSDK(prompt);
-    res.json({ text: generatedText });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
+} catch (error) {
+  if (error instanceof OpenAIError) {
+    console.error("OpenAI API error:", error.message);
+  } else {
+    console.error("Unexpected error:", error);
   }
-});
+}
 ```
 
-โดยการปฏิบัติตามขั้นตอนเหล่านี้ ทีมพัฒนาของคุณจะสามารถเปลี่ยนจากการใช้ OpenAI API โดยตรงไปใช้ Vercel AI SDK ได้อย่างราบรื่น ซึ่งจะช่วยให้การรวม LLM เข้ากับแอปพลิเคชันของคุณเป็นเรื่องง่ายขึ้นและสามารถสลับผู้ให้บริการได้อย่างสะดวกมากขึ้น
+These additional options and features make the Vercel AI SDK a versatile tool for integrating AI capabilities into your applications, offering flexibility in how you generate and process AI-powered content.
 
-Converting your application from direct OpenAI API calls to using the Vercel AI SDK involves several steps. Below is a detailed guide to help your developers transition smoothly.
+## ภาษาไทย
 
-### 1. Install the Vercel AI SDK
+นอกเหนือจาก `generateObject` และ `streamObject` แล้ว Vercel AI SDK ยังมีฟังก์ชันและคุณสมบัติที่ทรงพลังอื่นๆ อีกมากมาย ต่อไปนี้คือภาพรวมของตัวเลือกเพิ่มเติมเหล่านี้:
 
-First, ensure you have the Vercel AI SDK and the necessary provider packages installed.
+### 1. generateText
 
-```bash
-npm install @ai-sdk/core @ai-sdk/openai
-```
+ฟังก์ชัน `generateText` ใช้สำหรับสร้างเนื้อหาข้อความและเรียกใช้เครื่องมือ เหมาะสำหรับงานที่ไม่ต้องการการโต้ตอบ เช่น การเขียนอีเมลหรือการสรุปหน้าเว็บ
 
-### 2. Update Import Statements
-
-Replace any existing OpenAI API client import statements with the Vercel AI SDK imports.
-
-**Before:**
-
-```javascript
-const { Configuration, OpenAIApi } = require("openai");
-```
-
-**After:**
-
-```javascript
-import { generateText, generateObject } from "ai";
-import { openai } from "@ai-sdk/openai";
-```
-
-### 3. Configure the OpenAI Provider
-
-Initialize the OpenAI provider using the Vercel AI SDK.
-
-**Before:**
-
-```javascript
-const configuration = new Configuration({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-const openai = new OpenAIApi(configuration);
-```
-
-**After:**
-
-```javascript
-const openaiProvider = openai({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-```
-
-### 4. Replace API Calls
-
-Replace direct OpenAI API calls with Vercel AI SDK calls.
-
-**Before:**
-
-```javascript
-const response = await openai.createCompletion({
-  model: "text-davinci-003",
-  prompt: "Generate a list of vocabulary from the following passage...",
-  max_tokens: 100,
-});
-const text = response.data.choices[0].text;
-```
-
-**After:**
-
+ตัวอย่างการใช้งาน:
 ```javascript
 const { text } = await generateText({
-  model: openai("text-davinci-003"),
-  prompt: "Generate a list of vocabulary from the following passage...",
-  maxTokens: 100,
+  model: openai("gpt-4"),
+  prompt: "สรุปประเด็นหลักของการเปลี่ยนแปลงสภาพภูมิอากาศ",
 });
 ```
 
-### 5. Handling Complex Use Cases
+### 2. streamText
 
-If your application involves more complex interactions like structured data generation, replace those calls accordingly.
+`streamText` ใช้สำหรับสตรีมเนื้อหาข้อความและเรียกใช้เครื่องมือ เหมาะสำหรับกรณีการใช้งานแบบโต้ตอบ เช่น แชทบอทและการสตรีมเนื้อหาแบบเรียลไทม์
 
-**Before:**
-
+ตัวอย่างการใช้งาน:
 ```javascript
-const response = await openai.createCompletion({
-  model: "text-davinci-003",
-  prompt: "Generate a structured list of vocabulary...",
-  max_tokens: 100,
+const stream = await streamText({
+  model: openai("gpt-4"),
+  prompt: "เล่านิทานเกี่ยวกับอัศวินผู้กล้าหาญ",
 });
-const data = JSON.parse(response.data.choices[0].text);
-```
 
-**After:**
-
-```javascript
-import { z } from 'zod';
-
-const vocabularySchema = z.array(
-  z.object({
-    word: z.string(),
-    definition: z.string(),
-  })
-);
-
-const { object: vocabularyList } = await generateObject({
-  model: openai("text-davinci-003"),
-  schema: vocabularySchema,
-  prompt: "Generate a structured list of vocabulary...",
-  maxTokens: 100,
-});
-```
-
-### 6. Update Environment Variables
-
-Ensure that your environment variables are configured correctly. The Vercel AI SDK will need access to the same API keys.
-
-**.env**
-
-```plaintext
-OPENAI_API_KEY=your-openai-api-key
-```
-
-### 7. Test and Validate
-
-Thoroughly test the application to ensure the new SDK calls are working as expected. Check for any discrepancies in the responses compared to the direct OpenAI API calls.
-
-### Example Transformation
-
-Here is a more detailed example to illustrate the transition:
-
-**Before:**
-
-```javascript
-// Function to generate text with OpenAI
-async function generateText(prompt) {
-  const response = await openai.createCompletion({
-    model: "text-davinci-003",
-    prompt,
-    max_tokens: 150,
-  });
-  return response.data.choices[0].text.trim();
+for await (const chunk of stream) {
+  console.log(chunk);
 }
+```
 
-// API route handler
-app.post("/api/generate", async (req, res) => {
-  const { prompt } = req.body;
-  try {
-    const generatedText = await generateText(prompt);
-    res.json({ text: generatedText });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
+### 3. การเรียกใช้ฟังก์ชัน (Function Calling)
+
+Vercel AI SDK รองรับการเรียกใช้ฟังก์ชัน ซึ่งช่วยให้โมเดลสามารถโต้ตอบกับเครื่องมือภายนอกหรือ API ได้
+
+ตัวอย่างการใช้งาน:
+```javascript
+const { text, functionCalls } = await generateText({
+  model: openai("gpt-4"),
+  prompt: "สภาพอากาศในนิวยอร์กเป็นอย่างไร?",
+  functions: [
+    {
+      name: "get_weather",
+      description: "รับข้อมูลสภาพอากาศปัจจุบันในสถานที่ที่กำหนด",
+      parameters: {
+        type: "object",
+        properties: {
+          location: {
+            type: "string",
+            description: "ชื่อเมืองและรัฐ เช่น San Francisco, CA",
+          },
+        },
+        required: ["location"],
+      },
+    },
+  ],
 });
 ```
 
-**After:**
+### 4. ผู้ให้บริการโมเดล
+
+SDK รองรับผู้ให้บริการโมเดล AI หลายราย รวมถึง OpenAI, Anthropic และ Cohere คุณสามารถสลับระหว่างผู้ให้บริการได้อย่างง่ายดาย:
 
 ```javascript
-import { generateText } from "ai";
 import { openai } from "@ai-sdk/openai";
+import { anthropic } from "@ai-sdk/anthropic";
+import { cohere } from "@ai-sdk/cohere";
 
-// Initialize OpenAI provider
-const openaiProvider = openai({
-  apiKey: process.env.OPENAI_API_KEY,
+// ใช้ OpenAI
+const openaiResult = await generateText({
+  model: openai("gpt-4"),
+  prompt: "สวัสดีชาวโลก!",
 });
 
-// Function to generate text with Vercel AI SDK
-async function generateTextWithSDK(prompt) {
-  const { text } = await generateText({
-    model: openai("text-davinci-003"),
-    prompt,
-    maxTokens: 150,
-  });
-  return text.trim();
-}
+// ใช้ Anthropic
+const anthropicResult = await generateText({
+  model: anthropic("claude-2"),
+  prompt: "สวัสดีชาวโลก!",
+});
 
-// API route handler
-app.post("/api/generate", async (req, res) => {
-  const { prompt } = req.body;
-  try {
-    const generatedText = await generateTextWithSDK(prompt);
-    res.json({ text: generatedText });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
+// ใช้ Cohere
+const cohereResult = await generateText({
+  model: cohere("command"),
+  prompt: "สวัสดีชาวโลก!",
 });
 ```
 
-### Conclusion
+### 5. การจัดการข้อผิดพลาด
 
-By following these steps, your developers can transition from direct OpenAI API calls to using the Vercel AI SDK. This change not only standardizes interactions with various AI models but also simplifies switching between different providers, offering greater flexibility and scalability for your application.
+SDK มีความสามารถในการจัดการข้อผิดพลาดที่แข็งแกร่ง คุณสามารถจับและจัดการกับข้อผิดพลาดประเภทต่างๆ ที่อาจเกิดขึ้นระหว่างการเรียกใช้ API
+
+ตัวอย่าง:
+```javascript
+try {
+  const result = await generateText({
+    model: openai("gpt-4"),
+    prompt: "สร้างการตอบสนองที่ซับซ้อน",
+  });
+} catch (error) {
+  if (error instanceof OpenAIError) {
+    console.error("ข้อผิดพลาด OpenAI API:", error.message);
+  } else {
+    console.error("ข้อผิดพลาดที่ไม่คาดคิด:", error);
+  }
+}
+```
+
+ตัวเลือกและคุณสมบัติเพิ่มเติมเหล่านี้ทำให้ Vercel AI SDK เป็นเครื่องมือที่หลากหลายสำหรับการผสานความสามารถของ AI เข้ากับแอปพลิเคชันของคุณ โดยมอบความยืดหยุ่นในการสร้างและประมวลผลเนื้อหาที่ขับเคลื่อนด้วย AI
