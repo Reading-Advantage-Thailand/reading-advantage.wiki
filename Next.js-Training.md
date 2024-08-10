@@ -1,16 +1,27 @@
 # Server Components in Next.js
+# คอมโพเนนต์ฝั่งเซิร์ฟเวอร์ใน Next.js
 
 Server Components are a fundamental concept in Next.js, particularly within the app router. They represent a paradigm shift in how we think about and structure our React applications.
 
+คอมโพเนนต์ฝั่งเซิร์ฟเวอร์เป็นแนวคิดพื้นฐานใน Next.js โดยเฉพาะอย่างยิ่งภายใน app router มันเป็นการเปลี่ยนแปลงกระบวนทัศน์ในวิธีที่เราคิดและสร้างแอปพลิเคชัน React ของเรา
+
 ## What are Server Components?
+## คอมโพเนนต์ฝั่งเซิร์ฟเวอร์คืออะไร?
 
 Server Components are React components that run exclusively on the server. In the Next.js app router, all components are Server Components by default. This means that unless you explicitly mark a component as a Client Component, it will be treated as a Server Component.
 
+คอมโพเนนต์ฝั่งเซิร์ฟเวอร์คือคอมโพเนนต์ React ที่ทำงานเฉพาะบนเซิร์ฟเวอร์เท่านั้น ใน Next.js app router คอมโพเนนต์ทั้งหมดเป็นคอมโพเนนต์ฝั่งเซิร์ฟเวอร์โดยค่าเริ่มต้น นั่นหมายความว่าหากคุณไม่ได้ระบุให้คอมโพเนนต์เป็นคอมโพเนนต์ฝั่งไคลเอ็นต์อย่างชัดเจน มันจะถูกจัดการเป็นคอมโพเนนต์ฝั่งเซิร์ฟเวอร์
+
 ## Key Characteristics
+## ลักษณะสำคัญ
 
 1. **Server-Side Execution**: Server Components execute entirely on the server. This means their code never reaches the client's browser, which can be beneficial for security and performance.
 
+   **การทำงานฝั่งเซิร์ฟเวอร์**: คอมโพเนนต์ฝั่งเซิร์ฟเวอร์ทำงานทั้งหมดบนเซิร์ฟเวอร์ นั่นหมายความว่าโค้ดของมันจะไม่ถูกส่งไปยังเบราว์เซอร์ของผู้ใช้ ซึ่งเป็นประโยชน์ต่อความปลอดภัยและประสิทธิภาพ
+
 2. **Direct Data Fetching**: One of the most powerful features of Server Components is their ability to fetch data directly within the component. You don't need to use hooks like `useEffect` for data fetching. Here's an example:
+
+   **การดึงข้อมูลโดยตรง**: หนึ่งในคุณสมบัติที่ทรงพลังที่สุดของคอมโพเนนต์ฝั่งเซิร์ฟเวอร์คือความสามารถในการดึงข้อมูลโดยตรงภายในคอมโพเนนต์ คุณไม่จำเป็นต้องใช้ฮุคเช่น `useEffect` สำหรับการดึงข้อมูล นี่คือตัวอย่าง:
 
    ```jsx
    async function ProductDetails({ id }) {
@@ -21,32 +32,56 @@ Server Components are React components that run exclusively on the server. In th
 
    In this example, `fetchProduct` is an async function that retrieves product data. The Server Component can await this function directly in its body, something not possible in Client Components.
 
+   ในตัวอย่างนี้ `fetchProduct` เป็นฟังก์ชัน async ที่ดึงข้อมูลผลิตภัณฑ์ คอมโพเนนต์ฝั่งเซิร์ฟเวอร์สามารถรอ (await) ฟังก์ชันนี้ได้โดยตรงในส่วนเนื้อหาของมัน ซึ่งเป็นสิ่งที่ไม่สามารถทำได้ในคอมโพเนนต์ฝั่งไคลเอ็นต์
+
 3. **No Hooks or Event Handlers**: Because Server Components don't run in the browser, they can't use React hooks or attach event handlers. If you need interactivity, you'll need to use a Client Component.
+
+   **ไม่มีฮุคหรือตัวจัดการเหตุการณ์**: เนื่องจากคอมโพเนนต์ฝั่งเซิร์ฟเวอร์ไม่ได้ทำงานในเบราว์เซอร์ มันจึงไม่สามารถใช้ฮุคของ React หรือเชื่อมต่อตัวจัดการเหตุการณ์ได้ หากคุณต้องการการโต้ตอบ คุณจะต้องใช้คอมโพเนนต์ฝั่งไคลเอ็นต์
 
 4. **Large Dependencies**: Server Components are excellent for keeping large dependencies on the server. If you're using a heavy library for data processing or rendering, keeping it in a Server Component means it won't be sent to the client, reducing bundle size.
 
+   **การพึ่งพาขนาดใหญ่**: คอมโพเนนต์ฝั่งเซิร์ฟเวอร์เหมาะอย่างยิ่งสำหรับการเก็บการพึ่งพาขนาดใหญ่ไว้บนเซิร์ฟเวอร์ หากคุณใช้ไลบรารีขนาดใหญ่สำหรับการประมวลผลข้อมูลหรือการเรนเดอร์ การเก็บมันไว้ในคอมโพเนนต์ฝั่งเซิร์ฟเวอร์หมายความว่ามันจะไม่ถูกส่งไปยังไคลเอ็นต์ ซึ่งช่วยลดขนาดของบันเดิล
+
 ## Benefits of Server Components
+## ประโยชน์ของคอมโพเนนต์ฝั่งเซิร์ฟเวอร์
 
 1. **Improved Performance**: By moving computation to the server, we can reduce the amount of JavaScript sent to the client, leading to faster page loads and improved performance on low-powered devices.
 
+   **ประสิทธิภาพที่ดีขึ้น**: โดยการย้ายการคำนวณไปยังเซิร์ฟเวอร์ เราสามารถลดปริมาณ JavaScript ที่ส่งไปยังไคลเอ็นต์ ส่งผลให้โหลดหน้าเว็บได้เร็วขึ้นและมีประสิทธิภาพดีขึ้นบนอุปกรณ์ที่มีประสิทธิภาพต่ำ
+
 2. **Enhanced Security**: Sensitive operations and data fetching can be kept entirely on the server, reducing the risk of exposing sensitive information or APIs to the client.
+
+   **ความปลอดภัยที่เพิ่มขึ้น**: การดำเนินการที่ละเอียดอ่อนและการดึงข้อมูลสามารถเก็บไว้ทั้งหมดบนเซิร์ฟเวอร์ ลดความเสี่ยงในการเปิดเผยข้อมูลที่ละเอียดอ่อนหรือ API ให้กับไคลเอ็นต์
 
 3. **Simplified Data Fetching**: The ability to fetch data directly in the component without useEffect leads to cleaner, more intuitive code.
 
+   **การดึงข้อมูลที่ง่ายขึ้น**: ความสามารถในการดึงข้อมูลโดยตรงในคอมโพเนนต์โดยไม่ต้องใช้ useEffect นำไปสู่โค้ดที่สะอาดและเข้าใจง่ายขึ้น
+
 4. **Automatic Code Splitting**: Next.js automatically code-splits Server Components, ensuring that only the necessary code is sent to the client.
 
+   **การแบ่งโค้ดอัตโนมัติ**: Next.js แบ่งโค้ดของคอมโพเนนต์ฝั่งเซิร์ฟเวอร์โดยอัตโนมัติ ทำให้มั่นใจว่าเฉพาะโค้ดที่จำเป็นเท่านั้นที่จะถูกส่งไปยังไคลเอ็นต์
+
 ## When to Use Server Components
+## เมื่อไหร่ควรใช้คอมโพเนนต์ฝั่งเซิร์ฟเวอร์
 
 Server Components are ideal for:
+คอมโพเนนต์ฝั่งเซิร์ฟเวอร์เหมาะสำหรับ:
 
 - Fetching data from a database or API
+  การดึงข้อมูลจากฐานข้อมูลหรือ API
 - Accessing backend resources directly
+  การเข้าถึงทรัพยากรแบ็กเอนด์โดยตรง
 - Keeping sensitive information (like API keys) on the server
+  การเก็บข้อมูลที่ละเอียดอ่อน (เช่น คีย์ API) ไว้บนเซิร์ฟเวอร์
 - Handling complex, computationally expensive operations
+  การจัดการกับการดำเนินการที่ซับซ้อนและใช้การคำนวณมาก
 
 ## Example: A Server Component that Fetches User Data
+## ตัวอย่าง: คอมโพเนนต์ฝั่งเซิร์ฟเวอร์ที่ดึงข้อมูลผู้ใช้
 
 Here's a more complex example of a Server Component that fetches user data and renders it:
+
+นี่คือตัวอย่างที่ซับซ้อนขึ้นของคอมโพเนนต์ฝั่งเซิร์ฟเวอร์ที่ดึงข้อมูลผู้ใช้และเรนเดอร์:
 
 ```jsx
 import { getUserById } from '../lib/users';
@@ -71,20 +106,30 @@ export default UserProfile;
 ```
 
 In this example, `UserProfile` is a Server Component that:
+ในตัวอย่างนี้ `UserProfile` เป็นคอมโพเนนต์ฝั่งเซิร์ฟเวอร์ที่:
 
 1. Receives a `userId` prop
+   รับ prop `userId`
 2. Fetches the user data using an async function `getUserById`
+   ดึงข้อมูลผู้ใช้โดยใช้ฟังก์ชัน async `getUserById`
 3. Renders the user's information or a "User not found" message
+   เรนเดอร์ข้อมูลของผู้ใช้หรือข้อความ "User not found"
 
 This component can be used in a page or layout file without any client-side JavaScript, making it fast and efficient.
 
+คอมโพเนนต์นี้สามารถใช้ในไฟล์หน้าหรือเลย์เอาต์โดยไม่ต้องใช้ JavaScript ฝั่งไคลเอ็นต์ ทำให้มันเร็วและมีประสิทธิภาพ
+
 ## Limitations and Considerations
+## ข้อจำกัดและข้อควรพิจารณา
 
 While Server Components are powerful, they're not suitable for every situation:
+แม้ว่าคอมโพเนนต์ฝั่งเซิร์ฟเวอร์จะมีประสิทธิภาพ แต่ก็ไม่เหมาะสำหรับทุกสถานการณ์:
 
 1. **No Interactivity**: If you need to respond to user interactions (clicks, input changes, etc.), you'll need to use a Client Component.
+   **ไม่มีการโต้ตอบ**: หากคุณต้องการตอบสนองต่อการโต้ตอบของผู้ใช้ (คลิก, การเปลี่ยนแปลงอินพุต ฯลฯ) คุณจะต้องใช้คอมโพเนนต์ฝั่งไคลเอ็นต์
 
 2. **No Browser APIs**: Server Components don't have access to browser APIs like `window` or `document`.
+   **ไม่มี API ของเบราว์เซอร์**: คอมโพเนนต์ฝั่งเซิร์ฟเวอร์ไม่สามารถเข้าถึง API
 
 3. **No State**: Because they only run on the server, Server Components can't use React's state management features.
 
@@ -93,16 +138,25 @@ Remember, you can (and often should) mix Server and Client Components in your ap
 By understanding and effectively using Server Components, you can create more efficient, secure, and performant Next.js applications.
 
 # Client Components in Next.js
+# คอมโพเนนต์ฝั่งไคลเอนต์ใน Next.js
 
 While Server Components are the default in Next.js 13 and later with the app router, Client Components play a crucial role in building interactive user interfaces. Understanding when and how to use Client Components is key to creating efficient and responsive Next.js applications.
 
+ในขณะที่คอมโพเนนต์ฝั่งเซิร์ฟเวอร์เป็นค่าเริ่มต้นใน Next.js 13 และรุ่นต่อๆ มาด้วย app router คอมโพเนนต์ฝั่งไคลเอนต์มีบทบาทสำคัญในการสร้างส่วนติดต่อผู้ใช้แบบโต้ตอบ การเข้าใจว่าเมื่อใดและอย่างไรที่จะใช้คอมโพเนนต์ฝั่งไคลเอนต์เป็นกุญแจสำคัญในการสร้างแอปพลิเคชัน Next.js ที่มีประสิทธิภาพและตอบสนองได้ดี
+
 ## What are Client Components?
+## คอมโพเนนต์ฝั่งไคลเอนต์คืออะไร?
 
 Client Components are React components that run on the client-side (in the user's browser). They're used for parts of your application that require interactivity, state management, or access to browser APIs.
 
+คอมโพเนนต์ฝั่งไคลเอนต์คือคอมโพเนนต์ React ที่ทำงานบนฝั่งไคลเอนต์ (ในเบราว์เซอร์ของผู้ใช้) พวกมันถูกใช้สำหรับส่วนของแอปพลิเคชันที่ต้องการการโต้ตอบ การจัดการสถานะ หรือการเข้าถึง API ของเบราว์เซอร์
+
 ## Defining a Client Component
+## การกำหนดคอมโพเนนต์ฝั่งไคลเอนต์
 
 To create a Client Component, you need to add the `'use client'` directive at the top of your file. This directive must be the first item in the file, before any imports. Here's an example:
+
+ในการสร้างคอมโพเนนต์ฝั่งไคลเอนต์ คุณต้องเพิ่มคำสั่ง `'use client'` ที่ด้านบนของไฟล์ของคุณ คำสั่งนี้ต้องเป็นรายการแรกในไฟล์ ก่อนการนำเข้าใดๆ นี่คือตัวอย่าง:
 
 ```jsx
 'use client'
@@ -127,36 +181,66 @@ export default Counter
 
 In this example, `Counter` is a Client Component because it uses the `useState` hook and attaches an event handler to the button.
 
+ในตัวอย่างนี้ `Counter` เป็นคอมโพเนนต์ฝั่งไคลเอนต์เพราะมันใช้ฮุค `useState` และเชื่อมต่อตัวจัดการเหตุการณ์กับปุ่ม
+
 ## Key Characteristics
+## ลักษณะสำคัญ
 
 1. **Client-Side Execution**: Client Components run in the browser, allowing for immediate updates to the UI without server roundtrips.
 
+   **การทำงานฝั่งไคลเอนต์**: คอมโพเนนต์ฝั่งไคลเอนต์ทำงานในเบราว์เซอร์ ช่วยให้สามารถอัปเดต UI ได้ทันทีโดยไม่ต้องติดต่อกับเซิร์ฟเวอร์
+
 2. **Interactivity**: They can use state, effects, and event handlers, making them suitable for interactive elements like forms, buttons, and animations.
+
+   **การโต้ตอบ**: พวกมันสามารถใช้สถานะ เอฟเฟกต์ และตัวจัดการเหตุการณ์ ทำให้เหมาะสำหรับองค์ประกอบที่มีการโต้ตอบเช่น ฟอร์ม ปุ่ม และภาพเคลื่อนไหว
 
 3. **Access to Browser APIs**: Client Components can use browser-specific APIs like `window`, `document`, or the Web APIs.
 
+   **การเข้าถึง API ของเบราว์เซอร์**: คอมโพเนนต์ฝั่งไคลเอนต์สามารถใช้ API เฉพาะของเบราว์เซอร์เช่น `window`, `document` หรือ Web API อื่นๆ
+
 4. **Hydration**: Client Components are sent to the browser as HTML and JavaScript. The JavaScript then "hydrates" the HTML, attaching event listeners and creating the component instance in the browser.
 
+   **การไฮเดรต**: คอมโพเนนต์ฝั่งไคลเอนต์ถูกส่งไปยังเบราว์เซอร์เป็น HTML และ JavaScript จากนั้น JavaScript จะ "ไฮเดรต" HTML โดยการเชื่อมต่อตัวรับฟังเหตุการณ์และสร้างอินสแตนซ์ของคอมโพเนนต์ในเบราว์เซอร์
+
 ## When to Use Client Components
+## เมื่อไหร่ควรใช้คอมโพเนนต์ฝั่งไคลเอนต์
 
 Use Client Components when you need:
+ใช้คอมโพเนนต์ฝั่งไคลเอนต์เมื่อคุณต้องการ:
 
 1. Interactivity: For elements that respond to user input.
+   การโต้ตอบ: สำหรับองค์ประกอบที่ตอบสนองต่อการป้อนข้อมูลของผู้ใช้
+
 2. Browser APIs: When you need to access APIs only available in the browser.
+   API ของเบราว์เซอร์: เมื่อคุณต้องเข้าถึง API ที่มีเฉพาะในเบราว์เซอร์
+
 3. State or Lifecycle Effects: When component needs to manage its own state or use effects.
+   สถานะหรือเอฟเฟกต์วงจรชีวิต: เมื่อคอมโพเนนต์ต้องจัดการสถานะของตัวเองหรือใช้เอฟเฟกต์
+
 4. Client-side Libraries: For integrating with libraries that require client-side execution.
+   ไลบรารีฝั่งไคลเอนต์: สำหรับการผสานกับไลบรารีที่ต้องการการทำงานฝั่งไคลเอนต์
 
 ## Important Considerations
+## ข้อควรพิจารณาที่สำคัญ
 
 1. **Performance Impact**: Client Components increase the JavaScript bundle size sent to the browser. Use them judiciously to keep your application performant.
 
+   **ผลกระทบต่อประสิทธิภาพ**: คอมโพเนนต์ฝั่งไคลเอนต์เพิ่มขนาดของ JavaScript bundle ที่ส่งไปยังเบราว์เซอร์ ใช้พวกมันอย่างรอบคอบเพื่อรักษาประสิทธิภาพของแอปพลิเคชันของคุณ
+
 2. **Initial Server Rendering**: Even though they're called "Client" Components, they still render on the server for the initial page load. This is why you can't use browser APIs in the initial render.
+
+   **การเรนเดอร์บนเซิร์ฟเวอร์ครั้งแรก**: แม้ว่าจะเรียกว่าคอมโพเนนต์ "ไคลเอนต์" แต่พวกมันยังคงเรนเดอร์บนเซิร์ฟเวอร์สำหรับการโหลดหน้าครั้งแรก นี่คือเหตุผลที่คุณไม่สามารถใช้ API ของเบราว์เซอร์ในการเรนเดอร์ครั้งแรกได้
 
 3. **Mixing with Server Components**: You can (and should) use Client Components within Server Components, but not vice versa. This allows you to keep most of your app as Server Components while only using Client Components where necessary.
 
+   **การผสมกับคอมโพเนนต์ฝั่งเซิร์ฟเวอร์**: คุณสามารถ (และควรจะ) ใช้คอมโพเนนต์ฝั่งไคลเอนต์ภายในคอมโพเนนต์ฝั่งเซิร์ฟเวอร์ แต่ไม่ใช่ในทางกลับกัน สิ่งนี้ช่วยให้คุณเก็บส่วนใหญ่ของแอปของคุณเป็นคอมโพเนนต์ฝั่งเซิร์ฟเวอร์ในขณะที่ใช้คอมโพเนนต์ฝั่งไคลเอนต์เฉพาะเมื่อจำเป็นเท่านั้น
+
 ## Example: A Composable Client Component
+## ตัวอย่าง: คอมโพเนนต์ฝั่งไคลเอนต์ที่สามารถประกอบกันได้
 
 Here's an example of a more complex Client Component that demonstrates composition and state management:
+
+นี่คือตัวอย่างของคอมโพเนนต์ฝั่งไคลเอนต์ที่ซับซ้อนขึ้นซึ่งแสดงให้เห็นถึงการประกอบและการจัดการสถานะ:
 
 ```jsx
 'use client'
@@ -198,13 +282,22 @@ export default ThemeSwitcher
 ```
 
 This `ThemeSwitcher` component:
+คอมโพเนนต์ `ThemeSwitcher` นี้:
 
 1. Uses state to manage the current theme
+   ใช้สถานะเพื่อจัดการธีมปัจจุบัน
+
 2. Uses `useEffect` to load the saved theme from `localStorage` and update the `<body>` element
+   ใช้ `useEffect` เพื่อโหลดธีมที่บันทึกไว้จาก `localStorage` และอัปเดตองค์ประกอบ `<body>`
+
 3. Provides a button to toggle between light and dark themes
+   มีปุ่มสำหรับสลับระหว่างธีมสว่างและมืด
+
 4. Wraps its children in a themed container, allowing it to be composed with other components
+   ห่อหุ้มลูกของมันในคอนเทนเนอร์ที่มีธีม ช่วยให้สามารถประกอบกับคอมโพเนนต์อื่นๆ ได้
 
 You could use this Client Component in a Server Component like this:
+คุณสามารถใช้คอมโพเนนต์ฝั่งไคลเอนต์นี้ในคอมโพเนนต์ฝั่งเซิร์ฟเวอร์แบบนี้:
 
 ```jsx
 import ThemeSwitcher from './ThemeSwitcher'
@@ -220,18 +313,7 @@ export default function Page() {
 ```
 
 This composition allows you to have a client-side theme switcher wrapping server-rendered content.
-
-## Best Practices
-
-1. **Keep Client Components Leaf-Level**: Try to push Client Components to the leaves of your component tree. This maximizes the amount of your app that can be server rendered and reduces the client-side JavaScript bundle.
-
-2. **Avoid Huge Client Boundaries**: Be cautious about adding `'use client'` to files that import many other components. This can inadvertently make a large part of your app client-rendered.
-
-3. **Use Props for Server Data**: Pass data from Server Components to Client Components via props, rather than fetching data in Client Components.
-
-4. **Separate Concerns**: Split your Client Components into smaller, focused components. This makes your code more maintainable and can improve performance through more granular code-splitting.
-
-By understanding and effectively using Client Components alongside Server Components, you can create Next.js applications that are both interactive and performant, leveraging the strengths of both server-side and client-side rendering.
+การประกอบนี้ช่วยให้คุณมีตัวสลับธีมฝั่งไคลเอนต์ที่ห่อหุ้มเนื้อหาที่เรนเดอร์จากเซิร์ฟเวอร์
 
 # Data Fetching in Next.js
 
