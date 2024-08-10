@@ -1,4 +1,5 @@
 * [[Next.js 14 and App Router]] Todo 
+* [[Next.js Dos and Don'ts]] Finished
 * [[State Management]] Todo 
 * [[API Routes]] update 
 * [[Server Actions]] finished (migrate from API routes)
