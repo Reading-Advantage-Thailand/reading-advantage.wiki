@@ -136,13 +136,14 @@ Here is the bilingual English/Thai documentation based on the original content:
 
 ---
 
-**Zod & React Hook Form: A Comprehensive Guide for Beginning Developers**  
-**Zod & React Hook Form: คู่มือฉบับสมบูรณ์สำหรับนักพัฒนามือใหม่**
+# **Zod & React Hook Form: A Comprehensive Guide for Beginning Developers**  
+
+# **Zod & React Hook Form: คู่มือฉบับสมบูรณ์สำหรับนักพัฒนามือใหม่**
 
 ---
 
-**Introduction**  
-**บทนำ**
+## **Introduction**  
+## **บทนำ**
 
 In the realm of web development, robust form handling and data validation are paramount to ensuring the integrity and security of your applications. Zod, a powerful TypeScript-first schema validation library, combined with React Hook Form, a streamlined form management solution, offers an elegant and efficient approach to tackle these challenges. This training document will equip you with the knowledge and skills to harness the synergy of these tools, empowering you to build reliable and user-friendly forms.  
 ในการพัฒนาเว็บ ความสามารถในการจัดการฟอร์มและการตรวจสอบความถูกต้องของข้อมูลอย่างมีประสิทธิภาพเป็นสิ่งสำคัญมากเพื่อให้มั่นใจในความสมบูรณ์และความปลอดภัยของแอปพลิเคชันของคุณ Zod ซึ่งเป็นไลบรารีสำหรับตรวจสอบสคีมาที่เน้น TypeScript และ React Hook Form ซึ่งเป็นโซลูชันสำหรับการจัดการฟอร์มอย่างมีประสิทธิภาพ ช่วยให้คุณสามารถจัดการกับความท้าทายเหล่านี้ได้อย่างง่ายดาย คู่มือนี้จะช่วยให้คุณมีความรู้และทักษะในการใช้เครื่องมือเหล่านี้เพื่อสร้างฟอร์มที่เชื่อถือได้และใช้งานง่าย
