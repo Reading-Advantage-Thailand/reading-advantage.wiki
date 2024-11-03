@@ -15,8 +15,8 @@
 After each unique support case:
 หลังจากจบการให้ความช่วยเหลือแต่ละครั้ง:
 
-- Update GitHub Wiki FAQ if it's a new issue
-- อัปเดต GitHub Wiki FAQ หากเป็นปัญหาใหม่
+- Update GitHub Wiki [[Customer-FAQ]] if it's a new issue
+- อัปเดต GitHub Wiki [[Customer-FAQ]] หากเป็นปัญหาใหม่
 - Improve existing documentation based on user questions
 - ปรับปรุงเอกสารที่มีอยู่ตามคำถามของผู้ใช้
 - Tag and categorize all documentation appropriately
