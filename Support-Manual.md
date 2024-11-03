@@ -21,7 +21,7 @@ After each unique support case:
 - ปรับปรุงเอกสารที่มีอยู่ตามคำถามของผู้ใช้
 - Tag and categorize all documentation appropriately
 - ติดแท็กและจัดหมวดหมู่เอกสารทั้งหมดอย่างเหมาะสม
-- Update [Help-Desk-Scripts] with new scripts
+- Update [[Help-Desk-Scripts]] with new scripts
 
 ### 3. Issue Tracking | การติดตามปัญหา
 For technical issues:
