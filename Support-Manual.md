@@ -27,7 +27,7 @@ After each unique support case:
 For technical issues:
 สำหรับปัญหาทางเทคนิค:
 
-- Create GitHub issues for all bugs encountered
+- Create [GitHub issues](https://github.com/bodangren/reading-advantage/issues) for all bugs encountered
 - สร้าง GitHub issues สำหรับข้อผิดพลาดทั้งหมดที่พบ
 - Include:
 - ต้องมีข้อมูล:
