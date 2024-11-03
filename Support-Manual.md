@@ -8,7 +8,7 @@
 - ตรวจสอบอีเมลและ Google Chat ตลอดช่วงเวลาทำงาน
 - Respond to all inquiries within 1 hour during your shift
 - ตอบกลับทุกข้อสอบถามภายใน 1 ชั่วโมงในช่วงเวลาทำงาน
-- Log all support interactions in the daily spreadsheet
+- Log all support interactions in the [issue tracker](https://docs.google.com/spreadsheets/d/1wzeibCABpRdlS6a3qO1GrSzP8qseQtibYOqjClVjcQM/edit?gid=0#gid=0)
 - บันทึกการติดต่อสื่อสารทั้งหมดในสเปรดชีตประจำวัน
 
 ### 2. Documentation Management | การจัดการเอกสาร
