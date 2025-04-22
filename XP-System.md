@@ -6,3 +6,4 @@
 | First-Run Level Test Design | Structure the test to select three random questions from each CEFR level. Progress to the next level based on performance, and end the test if necessary. | ออกแบบการทดสอบเริ่มต้นเพื่อเลือกคำถามสุ่มสามข้อจากระดับ CEFR แต่ละระดับ ก้าวไปยังระดับถัดไปตามผลการทดสอบ และจบการทดสอบหากจำเป็น               |
 | XP Rewards for Test        | Award XP for each correct answer in the first-run level test, determining the user's starting level based on total XP.                                      | มอบ XP สำหรับคำตอบที่ถูกต้องในการทดสอบระดับเริ่มต้น และกำหนดระดับเริ่มต้นของผู้ใช้ตาม XP รวม                                                                                    |
 
+XP award amounts are stored in web/components/models/user-activity-log-model.ts
