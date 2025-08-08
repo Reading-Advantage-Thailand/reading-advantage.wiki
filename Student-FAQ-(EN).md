@@ -1,5 +1,5 @@
 
-### I can't translate the sentence. What should I do?
+# I can't translate the sentence. What should I do?
 
 If you can’t translate a sentence, it’s likely because you haven’t changed the website language to your preferred language.
 
@@ -8,7 +8,7 @@ For example, if your first language is not English but the website is showing En
 <img width="800" height="600" alt="Untitled design" src="https://github.com/user-attachments/assets/80d808d0-aeb7-445c-998a-41871433f6d3" />
 
 
-To fix this:
+## To fix this:
 
 1. Go to the **top right corner** of the website.
 
@@ -34,8 +34,7 @@ Now the article will show translations in your selected language, and you’ll b
 
 
 
-
-### If a student can’t log in to the system
+# If a student can’t log in to the system
 First, make sure the student is using the correct school email.
 
 <img width="400" height="200" alt="Your paragraph text" src="https://github.com/user-attachments/assets/188d70ec-eeb8-4fd7-8a1d-64870b2f44ab" />
