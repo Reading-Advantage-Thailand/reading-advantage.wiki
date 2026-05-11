@@ -1,21 +1,56 @@
-# Initial Plan (แผนเริ่มต้น)
+# Reading Advantage Levels | ระดับของ Reading Advantage
 
-We forked the [neural network from AMongomerie](https://github.com/AMontgomerie/CEFR-English-Level-Predictor), modified it to accept API calls, containerized, and used that plus ARI value to get our original GSE 10-90 levels. This ended up not being as accurate as we wanted.
+Our leveling system is designed to provide students with content that is "just right"—challenging enough to promote growth but clear enough to prevent frustration.
 
-เราทำการ Fork [โครงข่ายประสาทจาก AMongomerie](https://github.com/AMontgomerie/CEFR-English-Level-Predictor) และแก้ไขให้สามารถรับ API calls ได้ จากนั้นเราทำการ containerize และใช้มันพร้อมกับค่า ARI เพื่อคำนวณระดับ GSE 10-90 ของเราเอง แต่พบว่าความแม่นยำไม่ถึงตามที่เราต้องการ
+## 📏 The 18-Level Scale
+We use a 0-18 scale that maps directly to the **Common European Framework of Reference for Languages (CEFR)**.
 
-# Plan to retool (แผนในการปรับปรุง)
+| RA Level | CEFR Mapping | Complexity Description |
+| :--- | :--- | :--- |
+| **1 - 3** | **A1**, **A1**, **A1+** | Beginner / Breakthrough |
+| **4 - 6** | **A2-**, **A2**, **A2+** | Elementary / Waystage |
+| **7 - 9** | **B1-**, **B1**, **B1+** | Intermediate / Threshold |
+| **10 - 12** | **B2-**, **B2**, **B2+** | Upper Intermediate / Vantage |
+| **13 - 15** | **C1-**, **C1**, **C1+** | Advanced / Effective Operational Proficiency |
+| **16 - 18** | **C2-**, **C2**, **C2+** | Mastery |
 
-I wanted to use the NN to get the base value, calculate the mean and SD (for some text-complexity measurement TBD) of the known articles in AMontgomerie's training set, and use the z-score of the result to modify the RA Level up or down from the N's result. We did some tests and some correlations.
+---
 
-ผมต้องการใช้โครงข่ายประสาทเพื่อหาค่าเริ่มต้น คำนวณค่าเฉลี่ยและค่า SD (สำหรับการวัดความซับซ้อนของข้อความที่ยังไม่กำหนด) จากบทความที่รู้จักในชุดการฝึกอบรมของ AMontgomerie และใช้ z-score ของผลลัพธ์เพื่อปรับระดับ RA ขึ้นหรือลงจากผลลัพธ์ N's พร้อมทั้งทำการทดสอบและวิเคราะห์ความสัมพันธ์บางส่วน
+## 🤖 The Leveling Algorithm
+The level of an article is not assigned by a human; it is calculated using the `calculateLevel` function in `@/lib/calculateLevel.ts`.
 
-# Final Implementation (การนำแผนมาใช้จริง)
+### Step 1: Automated Complexity Scan
+We use the `text-readability-ts` library to perform a `textStandard` scan. This looks at:
+- Sentence length.
+- Syllable counts per word.
+- Frequency of common vs. academic vocabulary.
+- Syntactic complexity.
 
-We found that the text-readability npm's textStandard function produced a value which almost perfectly correlated with the mean of the NN evaluation, so we just decided to remove the NN from the process, change our levels to the 0-18 from the textStandard function. (Why overengineer?)
+### Step 2: Human-Adjusted Refinement
+Because AI can sometimes misjudge nuance, we allow an optional "CEFR input" during generation. The algorithm then adjusts the automated score:
+- If the automated score is much higher than the target, we nudge it down.
+- If it is lower, we nudge it up.
+- **Goal**: To ensure the final `raLevel` matches the pedagogical intent.
 
-เราพบว่าฟังก์ชัน textStandard ของ text-readability npm ให้ค่าที่เกือบเหมาะกับค่าเฉลี่ยของการประเมินจากโครงข่ายประสาท ดังนั้นเราตัดสินใจลบโครงข่ายประสาทออกจากระบบ และเปลี่ยนระดับของเราเป็น 0-18 จากฟังก์ชัน textStandard (ทำไมต้องทำให้ซับซ้อนเกินไป?)
+```typescript
+// From calculateLevel.ts
+const textStandard = Math.max(1, Math.min(readability.textStandard(text, true), 18));
+const inputLevelNum = levels.indexOf(cefrLevelInput) + 1;
 
-![image](https://github.com/bodangren/reading-advantage/assets/17874742/9ac630db-2f80-4edb-9225-193b25f80031)
-![image](https://github.com/bodangren/reading-advantage/assets/17874742/35eb10bc-f705-46de-9316-bb0da73364b6)
+// Refinement logic
+if (inputLevelNum > textStandard) {
+  adjustedLevel = inputLevelNum - 1;
+} else if (inputLevelNum < textStandard) {
+  adjustedLevel = inputLevelNum + 1;
+}
+```
 
+---
+
+## 📈 XP Progression
+As students read content at their level, they earn XP. Reaching certain XP milestones triggers a **Level Advancement**, allowing them to unlock more complex stories and articles.
+
+- **Current Level XP values** are defined in `@/components/models/user-activity-log-model.ts`.
+
+---
+*Next: [[XP-System]]*

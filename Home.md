@@ -1,53 +1,81 @@
-# Reading Advantage: An AI-Enhanced Language Learning Experience | ประสบการณ์การเรียนภาษาที่เสริมด้วย AI
+# Reading Advantage: AI-Enhanced Language Learning | ประสบการณ์การเรียนภาษาที่เสริมด้วย AI
 
-## Technical Overview | ภาพรวมทางเทคนิค
-Welcome to the development-focused wiki of Reading Advantage, a platform where extensive reading is enhanced by state-of-the-art AI technologies. This page delves into the technical architecture, development practices, and functionalities of our system. | ยินดีต้อนรับสู่วิกิที่มุ่งเน้นการพัฒนาของ Reading Advantage, แพลตฟอร์มที่การอ่านอย่างกว้างขวางได้รับการเสริมด้วยเทคโนโลยี AI ล่าสุด
+Welcome to the **Reading Advantage** internal wiki. This project combines the principles of **Extensive Reading** with state-of-the-art **AI technologies** to create a personalized, engaging, and effective language master platform.
 
-### Platform Architecture | สถาปัตยกรรมแพลตฟอร์ม
-Reading Advantage leverages a sophisticated stack and services to provide a seamless and effective language learning experience:
-- **Frontend and Backend:** Utilizing Next.js for cohesive full-stack development. Server-side rendering enhances UI responsiveness and backend efficiency. | ใช้ Next.js สำหรับการพัฒนา full-stack ที่เข้ากันได้ดี Server-side rendering เพิ่มความสามารถในการตอบสนองของ UI และประสิทธิภาพของ backend
-- **Authentication:** Secure user authentication through Firebase integration. | การตรวจสอบสิทธิ์ผู้ใช้ที่ปลอดภัยผ่านการรวม Firebase
-- **Hosting and Data Storage:** Hosted on Google Cloud Platform for robust performance and scalability. The datastore provides reliable database solutions. | โฮสต์บน Google Cloud Platform สำหรับประสิทธิภาพที่แข็งแกร่งและความสามารถในการขยายตัว ที่เก็บข้อมูลมีโซลูชันฐานข้อมูลที่เชื่อถือได้
-- **AI Integration:** | การรวม AI:
-  - **Article Generation:** Creating diverse, engaging materials with OpenAI Assistant APIs. | **การสร้างบทความ:** การสร้างวัสดุที่หลากหลายและน่าสนใจด้วย OpenAI Assistant APIs
-  - **Image Generation:** Dall-E 3 for vivid, relevant imagery. | **การสร้างภาพ:** Dall-E 3 สำหรับภาพที่สดใสและเกี่ยวข้อง
-  - **Text-to-Speech (TTS):** Google's Neural2 TTS for natural listening experiences, enhancing pronunciation and comprehension. | **การแปลงข้อความเป็นเสียง (TTS):** Google's Neural2 TTS สำหรับประสบการณ์การฟังที่เป็นธรรมชาติ, เพิ่มการออกเสียงและความเข้าใจ
+ยินดีต้อนรับสู่วิกิภายในของ **Reading Advantage** โปรเจกต์นี้ผสมผสานหลักการของการ **อ่านอย่างกว้างขวาง (Extensive Reading)** เข้ากับ **เทคโนโลยี AI** ล่าสุด เพื่อสร้างแพลตฟอร์มการเรียนรู้ภาษาที่เป็นส่วนตัว น่าสนใจ และมีประสิทธิภาพ
 
-### Development Methodology | วิธีการพัฒนา
-Our development approach emphasizes agility, scalability, and user-centric design:
-- **Agile Development:** Rapid iteration and continuous improvement through agile methodologies. | **การพัฒนาแบบ Agile:** การวนซ้ำอย่างรวดเร็วและการปรับปรุงอย่างต่อเนื่องผ่านวิธีการ agile
-- **Modular Design:** Ensuring reusable, maintainable, scalable components. | **การออกแบบแบบ Modular:** การันตีว่าส่วนประกอบสามารถนำกลับมาใช้ใหม่, 
+---
 
-บำรุงรักษา, และขยายได้
-- **Testing and Quality Assurance:** Rigorous testing for reliable component performance. | **การทดสอบและการรับรองคุณภาพ:** การทดสอบอย่างเข้มงวดเพื่อประสิทธิภาพของส่วนประกอบที่เชื่อถือได้
+## 🧭 Navigation | การนำทาง
 
-## Current Features and Roadmap | คุณสมบัติปัจจุบันและแผนงาน
-Reading Advantage combines extensive reading with AI to enhance language learning:
-- **Extensive Reading Library:** AI-curated materials for all user levels. | **ห้องสมุดการอ่านอย่างกว้างขวาง:** วัสดุที่จัดเตรียมโดย AI สำหรับระดับผู้ใช้ทั้งหมด
-- **Personalized Learning Paths:** Adaptive algorithms for customized content. | **เส้นทางการเรียนรู้ที่ปรับแต่งได้:** อัลกอริทึมที่ปรับเปลี่ยนได้สำหรับเนื้อหาที่ปรับแต่งได้
-- **Interactive Exercises:** Engaging exercises and quizzes. | **การออกกำลังกายแบบโต้ตอบ:** การออกกำลังกายและแบบทดสอบที่น่าสนใจ
-- **Pronunciation Practice:** Google's Neural2 TTS for pronunciation and listening skills. | **การฝึกออกเสียง:** Google's Neural2 TTS สำหรับทักษะการออกเสียงและการฟัง
+### 🛠 For Developers | สำหรับนักพัฒนา
+- **[[Getting-Started]]**: Setup your local environment and start contributing.
+- **[[Architecture]]**: High-level overview of our system design and AI pipeline.
+- **[[Database-schema]]**: Detailed breakdown of our Prisma models and relationships.
+- **[[API-and-Server-Actions]]**: How we handle data fetching and mutations via next-connect.
+- **[[Development-Guidelines]]**: Standards for Zod, State Management, and UI styling.
+- **[[Deployment-CI-CD]]**: Our production pipeline and hosting on GCP.
 
-### Upcoming Features | คุณสมบัติที่จะมาถึง
-- **Enhanced Personalization:** AI-driven content recommendations. | **การปรับปรุงการปรับแต่งส่วนบุคคล:** คำแนะนำเนื้อหาที่ขับเคลื่อนโดย AI
-- **Expanded AI Integration:** More tools for language learning. | **การรวม AI ที่ขยายออกไป:** เครื่องมือเพิ่มเติมสำหรับการเรียนภาษา
-- **Community Features:** User interaction and collaborative learning. | **คุณสมบัติของชุมชน:** การโต้ตอบของผู้ใช้และการเรียนรู้ร่วมกัน
+### 🧪 Technical Deep Dives | เจาะลึกทางเทคนิค
+- **[[AI-Implementation]]**: Details on our OpenAI/Google model split and Vercel AI SDK.
+- **[[Components]]**: Breakdown of Shadcn usage and feature-based folder structure.
+- **[[Controllers]]**: Understanding the Controller/Service separation in the backend.
+- **[[Internationalization-and-localization]]**: Implementing bilingual support with next-international.
+- **[[Jest-for-unit-testing]]**: Our testing strategy and patterns.
+- **[[Zod-Schemas]]**: How we use Zod for validation and AI structured output.
+- **[[First‐run-Level-Test]]**: Logic and implementation of the student placement test.
 
-### Development Challenges and Resolutions | ความท้าทายและการแก้ไขในการพัฒนา
-Detailing challenges like AI service integration and user data security, along with implemented solutions. | รายละเอียดความท้าทายเช่นการรวมบริการ AI และความปลอดภัยของข้อมูลผู้ใช้, พร้อมกับโซลูชันที่ได้ดำเนินการแล้ว
+### 🎓 For Support & Educators | สำหรับฝ่ายสนับสนุนและผู้สอน
+- **[[Support-Manual]]**: Standard operating procedures for the help desk.
+- **[[Help-Desk-Scripts]]**: Bilingual templates for common user interactions.
+- **[[Student-FAQ]]**: Common questions from our learners.
+- **[[Teacher-FAQ]]**: Guidance for classroom management and teacher tools.
+- **[[RA-Levels]]**: Understanding our 0-18 reading level system.
+- **[[XP-System]]**: How gamification and progress tracking work.
 
-## Detailed Roadmap | แผนงานโดยละเอียด
-1. [x] Article Level Functions | ฟังก์ชั่นระดับบทความ
-2. [x] Simple Frontend | อินเตอร์เฟซหน้าจอง่าย
-3. [x] Auth System & Level Tracking | ระบบตรวจสอบสิทธิ์และการติดตามระดับ
-4. [x] Article Images | ภาพประกอบบทความ
-5. [x] Audio with Highlighting | เสียงพร้อมไฮไลท์ประโยค
-6. [x] Translation Pane | บานหน้าต่างการแปล
-7. [x] Sentence Saving | การบันทึกประโยค
-8. [x] Sentence SRS Practice | การฝึกฝนคำศัพท์ SRS
-9. [x] Comprehension Questions | คำถามความเข้าใจ
-10. [ ] Writing Prompts | คำแนะนำในการเขียน
-11. [ ] Running Records | การบันทึกการวิ่ง
-12. [ ] Teacher & Classroom Management | การจัดการครูและห้องเรียน
-13. [ ] School Admin Management | การจัดการผู้ดูแลโรงเรียน
-14. [ ] App Admin Functions | ฟังก์ชั่นผู้ดูแลแอป
+---
+
+## 🚀 Vision & Core Pillars | วิสัยทัศน์และเสาหลัก
+
+### 📖 Student Choice | ทางเลือกของนักเรียน
+The "Advantage" in our name comes from **choice**. Students decide what to read, which activities to perform, and which vocabulary to master. This autonomy is the primary driver of motivation.
+"Advantage" ในชื่อของเรามาจาก **ทางเลือก** นักเรียนตัดสินใจเองว่าจะอ่านอะไร ทำกิจกรรมอะไร และจะฝึกคำศัพท์ไหน ความเป็นอิสระนี้เป็นแรงผลักดันหลักของแรงจูงใจ
+
+### 🤖 AI-Enhanced Growth | การเติบโตที่เสริมด้วย AI
+We use AI not to replace the learning process, but to remove friction.
+เราใช้ AI ไม่ใช่เพื่อแทนที่กระบวนการเรียนรู้ แต่เพื่อลดอุปสรรค
+- **On-demand Content:** Articles and stories generated at the perfect difficulty level.
+- **Instant Support:** Context-sensitive translations, definitions, and a language chatbot.
+- **Smart Feedback:** AI-generated comprehension questions and writing feedback.
+
+### 📈 Evidence-Based Progress | ความก้าวหน้าที่อิงตามหลักฐาน
+Using the **Spaced Repetition System (SRS)** and a robust **XP framework**, we ensure that learning is durable and progress is measurable.
+ด้วยการใช้ **ระบบการทวนซ้ำ (SRS)** และ **โครงสร้าง XP** ที่แข็งแกร่ง เรามั่นใจว่าการเรียนรู้จะยั่งยืนและความก้าวหน้าสามารถวัดผลได้
+
+---
+
+## 💻 Technical Stack | เทคโนโลยีที่ใช้
+
+- **Framework:** [Next.js 15](https://nextjs.org/) (App Router, Server Components)
+- **Database:** [PostgreSQL](https://www.postgresql.org/) via [Prisma ORM](https://www.prisma.io/)
+- **Auth:** [Firebase Authentication](https://firebase.google.com/products/auth) + [Next-Auth](https://next-auth.js.org/)
+- **UI:** [Shadcn UI](https://ui.shadcn.com/), [Tailwind CSS](https://tailwindcss.com/), [Framer Motion](https://www.framer.com/motion/)
+- **AI:** OpenAI (GPT-4o, DALL-E 3), Google Cloud (Neural2 TTS, Translate)
+- **State:** [Jotai](https://jotai.org/) (Client-side), [Zustand](https://docs.pmnd.rs/zustand/) (Complex Stores)
+
+---
+
+## 🗺 Roadmap | แผนงาน
+
+1.  [x] **Core Reading Engine:** Audio sync, highlighting, and translations.
+2.  [x] **AI Content Pipeline:** Article and Image generation.
+3.  [x] **Gamification:** XP System, Levels, and Activity tracking.
+4.  [x] **Learning Tools:** SRS Flashcards (Sentences & Vocabulary).
+5.  [x] **Comprehension:** AI-generated MCQ, SAQ, and LAQ.
+6.  [x] **Management:** Teacher, Classroom, and School Admin portals.
+7.  [ ] **Gamified World:** Interactive maps and avatar progression.
+8.  [ ] **Offline Support:** PWA capabilities for low-bandwidth environments.
+9.  [ ] **Running Records:** Automated reading fluency assessment.
+
+---
+*Last Updated: May 2026*

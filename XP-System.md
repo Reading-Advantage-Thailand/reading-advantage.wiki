@@ -1,9 +1,52 @@
-| **Category**                | **English Description**                                                                                                                                      | **Thai Description**                                                                                                                                                              |
-|-----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| XP System Development       | Implement a progress bar showing XP progression from current to next level. Update with XP gains and level advancements.                                     | พัฒนาระบบ XP โดยใช้แถบความคืบหน้าที่แสดงการเติบโตของ XP จากระดับปัจจุบันไปยังระดับถัดไป อัพเดทตามการได้รับ XP และการเลื่อนระดับ                                     |
-| XP Award Notification       | Create toast notifications for XP gains and record each award in the user profile.                                                                            | สร้างการแจ้งเตือนแบบ toast เมื่อได้รับ XP และบันทึกการได้รับแต่ละครั้งในโปรไฟล์ผู้ใช้                                                                                         |
-| Level Advancement           | Update the progress bar and user level based on XP milestones. Celebrate level advancements with special notifications or animations.                       | อัพเดทแถบความคืบหน้าและระดับผู้ใช้ตามเกณฑ์ XP ที่กำหนด ฉลองการเลื่อนระดับด้วยการแจ้งเตือนพิเศษหรือแอนิเมชั่น                                          |
-| First-Run Level Test Design | Structure the test to select three random questions from each CEFR level. Progress to the next level based on performance, and end the test if necessary. | ออกแบบการทดสอบเริ่มต้นเพื่อเลือกคำถามสุ่มสามข้อจากระดับ CEFR แต่ละระดับ ก้าวไปยังระดับถัดไปตามผลการทดสอบ และจบการทดสอบหากจำเป็น               |
-| XP Rewards for Test        | Award XP for each correct answer in the first-run level test, determining the user's starting level based on total XP.                                      | มอบ XP สำหรับคำตอบที่ถูกต้องในการทดสอบระดับเริ่มต้น และกำหนดระดับเริ่มต้นของผู้ใช้ตาม XP รวม                                                                                    |
+# XP System & Progress Tracking | ระบบ XP และการติดตามความก้าวหน้า
 
-XP award amounts are stored in web/components/models/user-activity-log-model.ts
+Reading Advantage uses gamification to keep students engaged and provide a measurable sense of accomplishment.
+
+## 💎 XP Award Values (ACTUAL)
+XP values are defined in `@/components/models/user-activity-log-model.ts`. These represent the "Time and Effort" required for each activity.
+
+| Activity Type | XP Awarded |
+| :--- | :--- |
+| **Lesson Flashcard** | 20 XP |
+| **Lesson Sentence Flashcards** | 15 XP |
+| **Vocabulary Flashcards** | 15 XP |
+| **Sentence Flashcards** | 15 XP |
+| **Article Rating** | 10 XP |
+| **Chapter Rating** | 10 XP |
+| **LA Question (Writing)** | 5 XP |
+| **Sentence Matching** | 5 XP |
+| **Vocabulary Matching** | 5 XP |
+| **Sentence Ordering** | 5 XP |
+| **SA Question** | 3 XP |
+| **MC Question** | 2 XP |
+| **Sentence Cloze Test** | 2 XP |
+
+---
+
+## 📝 Activity Logging Process
+
+When a student completes an activity, the application sends a request to the **Activity API**.
+
+### Endpoint: `POST /api/v1/activitylog`
+The payload typically includes:
+- `articleId` or `storyId`.
+- `activityType` (from the `ActivityType` enum).
+- `activityStatus` ("completed" or "in_progress").
+- `xpEarned` (derived from the `UserXpEarned` enum).
+- `details`: Metadata about the content (title, level, genre).
+
+### Server-Side Processing
+1.  **Verification**: The server verifies the user's session.
+2.  **XP Calculation**: The `xp` field on the `User` model is incremented.
+3.  **Level Check**: If the new XP total crosses a threshold, the user's `level` is updated.
+4.  **Log Entry**: A record is created in the `XPLog` table for historical tracking and heatmaps.
+
+---
+
+## 📊 Visual Feedback
+Students see their progress in real-time via the **Progress Bar** in the header (`components/progress-bar-xp.tsx`).
+- **Toast Notifications**: Every time XP is awarded, a "toast" notification appears to reinforce the positive behavior.
+- **Heatmaps**: Teachers can view student activity heatmaps derived from these logs.
+
+---
+*Next: [[RA-Levels]]*
