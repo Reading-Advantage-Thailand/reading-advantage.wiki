@@ -7,7 +7,7 @@ We use a 0-18 scale that maps directly to the **Common European Framework of Ref
 
 | RA Level | CEFR Mapping | Complexity Description |
 | :--- | :--- | :--- |
-| **1 - 3** | **A1**, **A1**, **A1+** | Beginner / Breakthrough |
+| **1 - 3** | **A1-**, **A1**, **A1+** | Beginner / Breakthrough |
 | **4 - 6** | **A2-**, **A2**, **A2+** | Elementary / Waystage |
 | **7 - 9** | **B1-**, **B1**, **B1+** | Intermediate / Threshold |
 | **10 - 12** | **B2-**, **B2**, **B2+** | Upper Intermediate / Vantage |
